@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "description": "Declared dimensionless reference scenario; not fitted to an experimental processor.",
+  "time_unit": "Delta_0, the spatial reference attempt interval",
+  "energy_unit": "P_0 Delta_0, with P_0 the common reference power",
+  "task": {"walk_time": 2.0, "measured_sites": 2, "epsilon": 0.02, "delta": 0.01, "static_bias": 0.001},
+  "common": {"eta0": 0.6, "drift_per_layer": 0.000001, "program_time_per_setting": 0.02, "program_power": 1.0},
+  "spatial": {"loss_db_per_layer": 0.12, "calibration_base": 10.0, "calibration_per_setting": 0.5, "base_power": 1.0, "power_per_setting": 0.02, "calibration_power": 3.0, "drift_multiplier": 1.0},
+  "temporal": {"loss_db_per_stage": 0.04, "bins_per_reference_interval": 8.0, "calibration_base": 10.0, "calibration_per_stage": 2.0, "dynamic_setting_cost": 0.05, "base_power": 1.0, "power_per_stage": 0.02, "calibration_power": 3.0, "drift_multiplier": 1.2},
+  "random_seed": 20261101
+}

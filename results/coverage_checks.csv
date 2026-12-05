@@ -1,0 +1,5 @@
+architecture,bias_sign,samples,repetitions,failures,one_sided_95_percent_upper_failure_rate
+spatial,-1,9384,30000,0,9.985275683338813e-05
+spatial,1,9384,30000,0,9.985275683338813e-05
+temporal,-1,10209,30000,0,9.985275683338813e-05
+temporal,1,10209,30000,0,9.985275683338813e-05

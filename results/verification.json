@@ -1,0 +1,85 @@
+{
+  "all_passed": true,
+  "check_groups": 12,
+  "checks": [
+    {
+      "name": "dense_exponential_vs_tridiagonal_eigensolver",
+      "passed": true,
+      "cases": 42,
+      "maximum_absolute_error": 1.790736571922143e-15
+    },
+    {
+      "name": "independent_discrete_sine_transform",
+      "passed": true,
+      "cases": 15,
+      "maximum_absolute_error": 1.9539583263860955e-15
+    },
+    {
+      "name": "half_line_Bessel_solution_vs_large_matrix",
+      "passed": true,
+      "cases": 6,
+      "maximum_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "name": "uniform_walk_truncation_bound",
+      "passed": true,
+      "cases": 1209,
+      "maximum_excess_over_bound": 4.155244815870732e-15,
+      "numerical_tolerance": 2e-11
+    },
+    {
+      "name": "Duhamel_integral_vs_factorial_envelope",
+      "passed": true,
+      "cases": 30
+    },
+    {
+      "name": "closed_calibration_law_vs_independent_minimisation",
+      "passed": true,
+      "cases": 97,
+      "maximum_relative_objective_error": 3.1086244689504383e-15,
+      "maximum_absolute_drift_fraction_error": 2.0260600697152853e-08
+    },
+    {
+      "name": "small_and_large_calibration_cost_asymptotics",
+      "passed": true,
+      "cases": 2
+    },
+    {
+      "name": "power_law_drift_stationarity",
+      "passed": true,
+      "cases": 12
+    },
+    {
+      "name": "global_dimension_certificates_vs_2000_mode_scan",
+      "passed": true,
+      "cases": 16
+    },
+    {
+      "name": "finite_job_negative_binomial_expectation_and_Monte_Carlo",
+      "passed": true,
+      "cases": 4,
+      "repetitions_per_case": 30000,
+      "maximum_standard_error_discrepancy": 1.3565912965589837
+    },
+    {
+      "name": "Bernoulli_coverage_with_envelope_bias",
+      "passed": true,
+      "cases": 4,
+      "repetitions_per_case": 30000
+    },
+    {
+      "name": "differential_loss_requires_a_bias_budget",
+      "passed": true,
+      "intensity_transmissions": [
+        1.0,
+        0.9
+      ],
+      "conditional_probability": 0.5263157894736842,
+      "bias": 0.02631578947368418
+    }
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "random_seed": 20261101,
+  "Mathematica_executed": true
+}
