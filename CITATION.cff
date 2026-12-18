@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+type: software
+message: >-
+  If you use this code, data or figures, please cite the software using
+  the DOI below. Please also cite the accompanying paper when available.
+title: "Task-Dependent Optimal Encoding Dimension in Single-Photon Photonic Processors"
+authors:
+  - family-names: Wee
+    given-names: "Ryan R. C."
+    orcid: "https://orcid.org/0009-0002-1306-2131"
+  - family-names: Bruzzese
+    given-names: Josef
+    orcid: "https://orcid.org/0009-0004-9993-5953"
+doi: "10.5281/zenodo.24702667"
+repository-code: "https://github.com/97RyanW/Task-Dependent-Optimal-Encoding-Dimension-in-Single-Photon-Photonic-Processors"
+url: "https://doi.org/10.5281/zenodo.24702667"
+abstract: >-
+  This software compares the expected time and electrical energy required
+  to estimate a single-photon quantum-walk probability at fixed accuracy
+  and confidence. It models finite-mode truncation, photon loss, calibration
+  downtime and drift for a spatial mesh and a time-bin chain loop. Python
+  scripts compute the optimal encoding dimensions under the stated reference
+  assumptions, check finite sampling schedules and generate the figures.
+  Wolfram Language scripts provide an independent verification procedure.
+keywords:
+  - photonic qudits
+  - time-bin encoding
+  - quantum walks
+  - single-photon processing
+  - optical loss
+  - calibration drift
+  - resource optimisation

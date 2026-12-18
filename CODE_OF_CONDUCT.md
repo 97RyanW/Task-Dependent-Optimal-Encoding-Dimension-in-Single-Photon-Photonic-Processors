@@ -1,43 +1,33 @@
 # Code of Conduct
 
-This project is maintained by independent researchers on a volunteer basis.
-The goal of this document is simple: keep collaboration productive, respectful,
-and focused on the work.
+This code applies to everyone contributing to *Task-Dependent Optimal Encoding Dimension in Single-Photon Photonic Processors*. It covers issues, pull requests, discussions, code reviews and other project channels.
 
 ## 1) Scope
 This Code applies to all project spaces: Issues, Pull Requests, Discussions,
 code review, and any other channels officially used by the project.
 
 ## 2) Expected behavior
-- Be respectful and professional.
-- Keep conversations on topic and actionable.
-- Give and accept constructive feedback.
-- Back technical claims with evidence (references, measurements, or code).
-- Acknowledge credit appropriately (citations, changelog, or authorship notes).
+- Treat contributors respectfully and give specific, constructive feedback.
+- Keep discussions focused on the work. Support technical claims with derivations, references, measurements or reproducible calculations.
+- Acknowledge the contributions of others and respect their privacy.
 
 ## 3) Unacceptable behavior
-- Personal attacks or sustained antagonism.
-- Doxxing or sharing private/identifying information.
-- Spam, derailment, or off-topic campaigning.
-- Plagiarism, data/figure fabrication, or misrepresentation.
-- Impersonation of other contributors or maintainers.
-- License violations or posting illegal content.
+- Harassment, discrimination, personal attacks or sustained intimidation.
+- Impersonation or disclosure of private information without permission.
+- Plagiarism, fabrication or misrepresentation of data, figures or verification results.
+- Spam, deliberate disruption, licence violations or posting unlawful material.
 
 ## 4) Academic integrity & credit
-- Cite prior work and this repository where appropriate (see `CITATION.cff`).
-- Discuss authorship and major credit changes openly in Issues/PRs before deadlines.
+- Distinguish measured data from simulations and illustrative hardware assumptions.
+- Describe which calculations and checks you ran. Report discrepancies and correct errors openly.
+- Cite prior work and credit the sources of code, data and figures. See [CITATION.cff](CITATION.cff) for the project citation.
+- Discuss authorship and substantial changes to credit with the contributors concerned before submission or release.
 
-## 5) Enforcement
-Maintainers may take any action they deem appropriate, including:
+## 5) Enforcement and appeals
 
-1. **Correction** – Private note; request to stop the behavior.  
-2. **Warning** – Official warning; may include limited interaction in project spaces.  
-3. **Temporary restriction** – Time-limited suspension from participation.  
-4. **Permanent ban** – Removal from project spaces.
+Maintainers may request a correction, issue a warning, temporarily restrict participation or permanently remove a contributor from project spaces. They will consider the severity and circumstances of the incident. You may appeal by replying to the enforcement notice.
 
-Appeals can be requested by replying to the enforcement notice.
+The maintainers contribute on a volunteer basis. Response times may vary.
 
-## 7) Maintainer capacity
+## 6) Maintainer capacity
 This is a volunteer-run project. Response times may vary; please be patient and concise.
-
----
