@@ -22,7 +22,7 @@ Python calculations, 12 groups of independent numerical checks, figure generatio
 `results/wolfram_status.json` records the original Wolfram execution boundary.
 When the Wolfram script is actually run, it creates a separate `results/wolfram_verification.json` with its computed outputs.
 
-## Reproduce on a Mac
+## Reproduction
 
 Use Python 3.11 or later (the original run used Python 3.12).
 
