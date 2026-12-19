@@ -1,0 +1,5 @@
+Notebook[{
+ Cell["Independent Mathematica Verification", "Title"],
+ Cell["This notebook is supplied unevaluated. No Mathematica outputs are claimed in the delivered research draft. Open this notebook on your Mac and evaluate the following cell to run the independent verification script.", "Text"],
+ Cell[BoxData[RowBox[{RowBox[{"SetDirectory", "[", RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ";", "\n", RowBox[{"Get", "[", "\"verify_results.wls\"", "]"}]}]], "Input"]
+}, WindowTitle -> "Independent Verification (Unevaluated)", StyleDefinitions -> "Default.nb"]

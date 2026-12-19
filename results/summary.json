@@ -1,0 +1,514 @@
+{
+  "task_target": 0.13367973689577492,
+  "parameters": {
+    "schema_version": 1,
+    "description": "Declared dimensionless reference scenario; not fitted to an experimental processor.",
+    "time_unit": "Delta_0, the spatial reference attempt interval",
+    "energy_unit": "P_0 Delta_0, with P_0 the common reference power",
+    "task": {
+      "walk_time": 2.0,
+      "measured_sites": 2,
+      "epsilon": 0.02,
+      "delta": 0.01,
+      "static_bias": 0.001
+    },
+    "common": {
+      "eta0": 0.6,
+      "drift_per_layer": 1e-06,
+      "program_time_per_setting": 0.02,
+      "program_power": 1.0
+    },
+    "spatial": {
+      "loss_db_per_layer": 0.12,
+      "calibration_base": 10.0,
+      "calibration_per_setting": 0.5,
+      "base_power": 1.0,
+      "power_per_setting": 0.02,
+      "calibration_power": 3.0,
+      "drift_multiplier": 1.0
+    },
+    "temporal": {
+      "loss_db_per_stage": 0.04,
+      "bins_per_reference_interval": 8.0,
+      "calibration_base": 10.0,
+      "calibration_per_stage": 2.0,
+      "dynamic_setting_cost": 0.05,
+      "base_power": 1.0,
+      "power_per_stage": 0.02,
+      "calibration_power": 3.0,
+      "drift_multiplier": 1.2
+    },
+    "random_seed": 20261101
+  },
+  "optima": {
+    "spatial": {
+      "time": {
+        "architecture": "spatial",
+        "objective": "time",
+        "dimension": 10,
+        "relaxed_cost": 26555.04682781119,
+        "tau": 189.3149155503127,
+        "drift_fraction": 0.10117178427947518,
+        "truncation_bound": 0.00028777535173715843,
+        "certificate_dimension": 11,
+        "certificate_floor": 28084.23404558814,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          54480.81721149962,
+          27998.197118179796,
+          26555.04682781119
+        ],
+        "schedule": {
+          "dimension": 10,
+          "objective": "time",
+          "B": 191,
+          "tau": 191.0,
+          "samples": 9384,
+          "statistical_margin": 0.016802224648262844,
+          "detection_probability": 0.45514654501751023,
+          "time_lower": 26556.322021944834,
+          "time_upper": 26611.322021944834,
+          "energy_lower": 75541.85898763005,
+          "energy_upper": 75706.85898763005,
+          "run_power": 2.8,
+          "calibration_power": 3.0,
+          "calibration_time": 55.0,
+          "interval": 1.0,
+          "program_time": 1.8,
+          "program_energy": 1.8,
+          "upper": 26611.322021944834
+        },
+        "finite_job": {
+          "expected_calibrations": 108.4425932810161,
+          "expected_time": 26583.678021478092,
+          "expected_energy": 75623.92698622984,
+          "omitted_calibrations_bound": 4.369326391515804e-17
+        },
+        "relative_certified_gap": 0.002119190167448881
+      },
+      "energy": {
+        "architecture": "spatial",
+        "objective": "energy",
+        "dimension": 9,
+        "relaxed_cost": 71393.60315474971,
+        "tau": 196.2393237859746,
+        "drift_fraction": 0.10060890990493872,
+        "truncation_bound": 0.001445352844568747,
+        "certificate_dimension": 10,
+        "certificate_floor": 73004.24369056096,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          124841.86532826143,
+          71393.60315474971
+        ],
+        "schedule": {
+          "dimension": 9,
+          "objective": "energy",
+          "B": 197,
+          "tau": 197.0,
+          "samples": 10637,
+          "statistical_margin": 0.01578164715543125,
+          "detection_probability": 0.4678980663139552,
+          "time_lower": 28043.373579306604,
+          "time_upper": 28089.373579306604,
+          "energy_lower": 71396.43369072185,
+          "energy_upper": 71534.43369072185,
+          "run_power": 2.44,
+          "calibration_power": 3.0,
+          "calibration_time": 46.0,
+          "interval": 1.0,
+          "program_time": 1.44,
+          "program_energy": 1.44,
+          "upper": 71534.43369072185
+        },
+        "finite_job": {
+          "expected_calibrations": 115.89636611167047,
+          "expected_time": 28066.256853990344,
+          "expected_energy": 71465.08351477307,
+          "omitted_calibrations_bound": 1.7788274678531484e-15
+        },
+        "relative_certified_gap": 0.0019725931981171563
+      }
+    },
+    "temporal": {
+      "time": {
+        "architecture": "temporal",
+        "objective": "time",
+        "dimension": 9,
+        "relaxed_cost": 25162.756008497425,
+        "tau": 134.48186980027236,
+        "drift_fraction": 0.08273616558528096,
+        "truncation_bound": 0.001445352844568747,
+        "certificate_dimension": 11,
+        "certificate_floor": 28360.73617008152,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          45064.019702197154,
+          25162.756008497425,
+          25466.50748832031
+        ],
+        "schedule": {
+          "dimension": 9,
+          "objective": "time",
+          "B": 119,
+          "tau": 133.875,
+          "samples": 10209,
+          "statistical_margin": 0.016108797155431252,
+          "detection_probability": 0.5573798320679618,
+          "time_lower": 25162.928998573996,
+          "time_upper": 25192.528998573995,
+          "energy_lower": 37571.671883204894,
+          "energy_upper": 37660.4718832049,
+          "run_power": 1.16,
+          "calibration_power": 3.0,
+          "calibration_time": 29.6,
+          "interval": 1.125,
+          "program_time": 1.44,
+          "program_energy": 1.44,
+          "upper": 25192.528998573995
+        },
+        "finite_job": {
+          "expected_calibrations": 154.41223201554513,
+          "expected_time": 25177.60462881073,
+          "expected_energy": 37615.69877391509,
+          "omitted_calibrations_bound": 4.557401633945634e-15
+        },
+        "relative_certified_gap": 0.0011832165787608595
+      },
+      "energy": {
+        "architecture": "temporal",
+        "objective": "energy",
+        "dimension": 9,
+        "relaxed_cost": 36189.730223453305,
+        "tau": 198.53754856978065,
+        "drift_fraction": 0.12214460966196253,
+        "truncation_bound": 0.001445352844568747,
+        "certificate_dimension": 10,
+        "certificate_floor": 36285.55956334785,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          64837.89179045573,
+          36189.730223453305
+        ],
+        "schedule": {
+          "dimension": 9,
+          "objective": "energy",
+          "B": 176,
+          "tau": 198.0,
+          "samples": 11147,
+          "statistical_margin": 0.01541624715543125,
+          "detection_probability": 0.5573798320679618,
+          "time_lower": 25863.692090805973,
+          "time_upper": 25893.29209080597,
+          "energy_lower": 36190.412082073315,
+          "energy_upper": 36279.21208207332,
+          "run_power": 1.16,
+          "calibration_power": 3.0,
+          "calibration_time": 29.6,
+          "interval": 1.125,
+          "program_time": 1.44,
+          "program_energy": 1.44,
+          "upper": 36279.21208207332
+        },
+        "finite_job": {
+          "expected_calibrations": 114.12743459888318,
+          "expected_time": 25878.40781974901,
+          "expected_energy": 36234.55926890243,
+          "omitted_calibrations_bound": 2.890363723859031e-18
+        },
+        "relative_certified_gap": 0.0024725760061627966
+      }
+    }
+  },
+  "event_optima": {
+    "spatial": {
+      "time": {
+        "architecture": "spatial",
+        "objective": "time",
+        "dimension": 6,
+        "relaxed_cost": 18696.638527824103,
+        "tau": 180.5515751111304,
+        "drift_fraction": 0.05732588720640678,
+        "truncation_bound": 0.00010261343594676914,
+        "certificate_dimension": 7,
+        "certificate_floor": 19955.34383535505,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          24113.34201433311,
+          18696.638527824103
+        ],
+        "schedule": {
+          "dimension": 6,
+          "objective": "time",
+          "B": 180,
+          "tau": 180.0,
+          "samples": 8345,
+          "statistical_margin": 0.01781738656405323,
+          "detection_probability": 0.5083364484843579,
+          "time_lower": 18696.933513197266,
+          "time_upper": 18721.933513197266,
+          "energy_lower": 33106.79056239321,
+          "energy_upper": 33181.79056239321,
+          "run_power": 1.6,
+          "calibration_power": 3.0,
+          "calibration_time": 25.0,
+          "interval": 1.0,
+          "program_time": 0.6,
+          "program_energy": 0.6,
+          "upper": 18721.933513197266
+        },
+        "finite_job": {
+          "expected_calibrations": 91.69886524627692,
+          "expected_time": 18709.36447201306,
+          "expected_energy": 33144.08343884059,
+          "omitted_calibrations_bound": 4.954466958070804e-16
+        },
+        "relative_certified_gap": 0.0013529162119447768
+      },
+      "energy": {
+        "architecture": "spatial",
+        "objective": "energy",
+        "dimension": 6,
+        "relaxed_cost": 32704.38362211854,
+        "tau": 238.8033787409797,
+        "drift_fraction": 0.07582108073988396,
+        "truncation_bound": 0.00010261343594676914,
+        "certificate_dimension": 7,
+        "certificate_floor": 39759.539943936834,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          37279.93888932143,
+          32704.38362211854
+        ],
+        "schedule": {
+          "dimension": 6,
+          "objective": "energy",
+          "B": 238,
+          "tau": 238.0,
+          "samples": 8681,
+          "statistical_margin": 0.01746938656405323,
+          "detection_probability": 0.5083364484843579,
+          "time_lower": 18871.70353094097,
+          "time_upper": 18896.70353094097,
+          "energy_lower": 32705.729237273365,
+          "energy_upper": 32780.729237273365,
+          "run_power": 1.6,
+          "calibration_power": 3.0,
+          "calibration_time": 25.0,
+          "interval": 1.0,
+          "program_time": 0.6,
+          "program_energy": 0.6,
+          "upper": 32780.729237273365
+        },
+        "finite_job": {
+          "expected_calibrations": 72.25014321262651,
+          "expected_time": 18884.12597713677,
+          "expected_energy": 32742.99657586076,
+          "omitted_calibrations_bound": 1.091482923308601e-14
+        },
+        "relative_certified_gap": 0.002334415350460528
+      }
+    },
+    "temporal": {
+      "time": {
+        "architecture": "temporal",
+        "objective": "time",
+        "dimension": 6,
+        "relaxed_cost": 16651.051902421757,
+        "tau": 152.61996620622668,
+        "drift_fraction": 0.05814898017565561,
+        "truncation_bound": 0.00010261343594676914,
+        "certificate_dimension": 7,
+        "certificate_floor": 17209.476907035318,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          22110.137505682727,
+          16651.051902421757
+        ],
+        "schedule": {
+          "dimension": 6,
+          "objective": "time",
+          "B": 154,
+          "tau": 154.0,
+          "samples": 8372,
+          "statistical_margin": 0.01778858656405323,
+          "detection_probability": 0.5729955516128615,
+          "time_lower": 16651.371816574825,
+          "time_upper": 16672.871816574825,
+          "energy_lower": 22192.141469497732,
+          "energy_upper": 22256.641469497732,
+          "run_power": 1.1,
+          "calibration_power": 3.0,
+          "calibration_time": 21.5,
+          "interval": 1.0,
+          "program_time": 0.6,
+          "program_energy": 0.6,
+          "upper": 16672.871816574825
+        },
+        "finite_job": {
+          "expected_calibrations": 95.37291259653068,
+          "expected_time": 16662.051294628964,
+          "expected_energy": 22224.17990366014,
+          "omitted_calibrations_bound": 1.0484984757454739e-13
+        },
+        "relative_certified_gap": 0.0013104225655493629
+      },
+      "energy": {
+        "architecture": "temporal",
+        "objective": "energy",
+        "dimension": 6,
+        "relaxed_cost": 21466.904845588935,
+        "tau": 236.88494608699924,
+        "drift_fraction": 0.0902543643294437,
+        "truncation_bound": 0.00010261343594676914,
+        "certificate_dimension": 7,
+        "certificate_floor": 22973.909295202597,
+        "scanned_dimensions": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scanned_costs": [
+          null,
+          null,
+          null,
+          27777.327325406848,
+          21466.904845588935
+        ],
+        "schedule": {
+          "dimension": 6,
+          "objective": "energy",
+          "B": 238,
+          "tau": 238.0,
+          "samples": 8972,
+          "statistical_margin": 0.01718378656405323,
+          "detection_probability": 0.5729955516128615,
+          "time_lower": 17073.15103601357,
+          "time_upper": 17094.65103601357,
+          "energy_lower": 21467.934886517258,
+          "energy_upper": 21532.434886517258,
+          "run_power": 1.1,
+          "calibration_power": 3.0,
+          "calibration_time": 21.5,
+          "interval": 1.0,
+          "program_time": 0.6,
+          "program_energy": 0.6,
+          "upper": 21532.434886517258
+        },
+        "finite_job": {
+          "expected_calibrations": 66.28267032405218,
+          "expected_time": 17083.739633821573,
+          "expected_energy": 21499.700679941263,
+          "omitted_calibrations_bound": 1.5183767108583673e-19
+        },
+        "relative_certified_gap": 0.003052607788578632
+      }
+    }
+  },
+  "phase_maps": {
+    "points": 13122,
+    "repeated_event_points": 6561,
+    "changed_time_preferences": 534,
+    "spatial_to_temporal": 482,
+    "temporal_to_spatial": 52,
+    "maximum_candidate_dimension": 96,
+    "certificate_dimension": 97,
+    "minimum_phase_certificate_margin": 65.51808942374345,
+    "minimum_event_certificate_margin": 106.48507669431672,
+    "minimum_robustness_certificate_margin": 15.149688856679361
+  },
+  "finite_status": "These are trial schedules. See finite_optima.csv for the complete burst search.",
+  "mathematical_status": "See verification.json and dimension_checks.json for separate numerical checks.",
+  "wolfram_status": "Separate optional check. See wolfram_verification.json if run."
+}

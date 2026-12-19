@@ -5,25 +5,60 @@ These checks supplement, and do not replace, the mathematical proofs.
 from __future__ import annotations
 
 import copy
+import math
 import json
 import platform
 import sys
-from pathlib import Path
 
 import numpy as np
 from scipy.integrate import quad
 from scipy.linalg import expm
 from scipy.optimize import minimize_scalar
-from scipy.special import jv
-from scipy.stats import beta, nbinom
+from scipy.special import gammaln, jv
+from scipy.stats import beta
 
-from model import (ROOT, calibration_penalty, calibration_x, event_probability,
+from model import (ROOT, calibration_penalty, calibration_x, event_bound, event_probability,
                    exact_finite_job, finite_amplitudes, infinite_amplitudes,
-                   integer_schedule, load_parameters, optimise_dimension,
+                   load_parameters, optimise_dimension,
                    relaxed_cost, truncation_bound)
 
 
+def verify_maps(parameters, summary):
+    """Recompute task maps point by point with the adaptive dimension search."""
+    cfg = copy.deepcopy(parameters)
+    comparisons = 0
+    with np.load(ROOT / "results/phase_maps.npz") as grids:
+        arrays = {key: grids[key] for key in grids.files}
+        for rule, prefix in (("uniform", ""), ("event", "event_")):
+            cfg["task"]["certificate"] = rule
+            for i, u in enumerate(arrays["walk_times"]):
+                cfg["task"]["walk_time"] = float(u)
+                # The temporal reference is independent of spatial loss.
+                temporal = {obj: optimise_dimension("temporal", cfg, obj)
+                            for obj in ("time", "energy")}
+                for j, loss in enumerate(arrays["losses"]):
+                    cfg["spatial"]["loss_db_per_layer"] = float(loss)
+                    for objective, loop in temporal.items():
+                        mesh = optimise_dimension("spatial", cfg, objective)
+                        ratio = loop["relaxed_cost"] / mesh["relaxed_cost"]
+                        target = arrays[prefix + objective + "_ratio"][j, i]
+                        assert abs(ratio / target - 1) < 1e-12
+                        if objective == "time":
+                            winner = loop if ratio < 1 else mesh
+                            assert winner["dimension"] == arrays[prefix + "optimal_dimension"][j, i]
+                    comparisons += 1
+        uniform = arrays["time_ratio"] < 1
+        event = arrays["event_time_ratio"] < 1
+        switches = int(np.count_nonzero(uniform != event))
+        assert switches == summary["phase_maps"]["changed_time_preferences"]
+        assert np.count_nonzero(~uniform & event) == summary["phase_maps"]["spatial_to_temporal"]
+        assert np.count_nonzero(uniform & ~event) == summary["phase_maps"]["temporal_to_spatial"]
+        return dict(cases=comparisons, time_preference_changes=switches)
+
+
 def main() -> None:
+    if not __debug__:
+        raise RuntimeError("Run checks with assertions enabled")
     p = load_parameters()
     rng = np.random.default_rng(p["random_seed"])
     checks = []
@@ -70,27 +105,39 @@ def main() -> None:
 
     # Uniform bias guarantee: pure-state trace distance bounds every effect.
     max_bound_violation=0.0; bound_cases=0
-    max_event_bias=0.0
+    local_cases = 0
+    max_local_excess = 0.0
     for u in np.linspace(0.1,6.,31):
         full=infinite_amplitudes(float(u),256)
         for d in range(2,41):
             finite=finite_amplitudes(d,float(u))
             # Stable distance bound avoids subtracting nearly equal numbers.
             norm_diff=np.sqrt(np.sum(np.abs(finite-full[:d])**2)+np.sum(np.abs(full[d:])**2))
-            overlap=abs(np.vdot(finite,full[:d]))
-            trace=np.sqrt(max(0,1-overlap**2)) if norm_diff>1e-6 else norm_diff
+            component = full[:d] - np.vdot(finite, full[:d]) * finite
+            trace = np.hypot(np.linalg.norm(component), np.linalg.norm(full[d:]))
+            assert trace <= norm_diff + 2e-12
             b=float(truncation_bound(d,float(u)))
             violation=float(trace-b)
             max_bound_violation=max(max_bound_violation,violation)
             assert violation<2e-11
             ev=abs(event_probability(finite,min(2,d))-event_probability(full,min(2,d)))
-            max_event_bias=max(max_event_bias,ev)
+            for k in sorted({1, 2, d, max(1, d // 2)}):
+                window_error = np.linalg.norm(finite[:k] - full[:k])
+                order = 2*d-k+1
+                assert window_error <= float(u)**order / math.factorial(order) + 2e-12
+                observed = abs(event_probability(finite, k) - event_probability(full, k))
+                local = float(event_bound(d, float(u), k))
+                assert observed <= local + 2e-12
+                max_local_excess = max(max_local_excess, observed - local)
+                local_cases += 1
             assert ev<=b+2e-12
             bound_cases+=1
     record("uniform_walk_truncation_bound",cases=bound_cases,
            maximum_excess_over_bound=max_bound_violation,
            numerical_tolerance=2e-11)
 
+    record("first_k_amplitude_and_event_bounds", cases=local_cases,
+           maximum_excess_over_bound=max_local_excess, numerical_tolerance=2e-12)
     # Evaluate Duhamel's integrand directly: the elementary envelope must exceed
     # the numerical integral, independently of matrix propagation.
     integral_cases=0
@@ -101,7 +148,7 @@ def main() -> None:
                 vals=np.array([d*jv(d,2*z)/z,(d+1)*jv(d+1,2*z)/z])
                 return float(np.linalg.norm(vals))
             integral,error=quad(integrand,0,u,epsabs=1e-13,epsrel=1e-12)
-            raw=float(np.exp(d*np.log(u)-__import__('scipy').special.gammaln(d+1))
+            raw=float(np.exp(d*np.log(u)-gammaln(d+1))
                       *np.sqrt(1+(u/d)**2))
             assert integral<=raw+1e-11
             integral_cases+=1
@@ -165,8 +212,10 @@ def main() -> None:
                 global_cases+=1
     record("global_dimension_certificates_vs_2000_mode_scan",cases=global_cases)
 
-    # Finite-job overhead: exact distribution and Monte Carlo agree.
     summary=json.loads((ROOT/"results/summary.json").read_text())
+    record("task_maps_vs_adaptive_dimension_search", **verify_maps(p, summary))
+
+    # Finite-job overhead: exact distribution and Monte Carlo agree.
     max_finite_mc_z=0.;wall_rows=[]
     repeats=30000
     for a in ["spatial","temporal"]:
@@ -224,13 +273,9 @@ def main() -> None:
             writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     result=dict(all_passed=True,check_groups=len(checks),checks=checks,
                 python=sys.version,platform=platform.platform(),random_seed=p["random_seed"],
-                Mathematica_executed=False,
+                wolfram_invoked_by_this_script=False,
                 interpretation="Numerical verification of a theoretical model, not experimental data or proof of novelty.")
     (ROOT/"results/verification.json").write_text(json.dumps(result,indent=2)+"\n")
-    (ROOT/"paper/generated/verification_values.tex").write_text(
-        rf"\newcommand{{\VerificationGroups}}{{{len(checks)}}}"+"\n"+
-        rf"\newcommand{{\WalkVerificationCases}}{{{bound_cases}}}"+"\n"+
-        rf"\newcommand{{\CalibrationRelativeError}}{{{max_objective_relative_error:.1e}}}"+"\n")
     print(json.dumps(dict(all_passed=True,check_groups=len(checks),
                           walk_bound_cases=bound_cases,maximum_calibration_relative_error=max_objective_relative_error,
                           maximum_finite_MC_z=max_finite_mc_z),indent=2))

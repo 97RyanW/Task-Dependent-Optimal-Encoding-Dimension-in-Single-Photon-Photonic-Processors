@@ -1,9 +1,10 @@
-# Task-dependent dimension selection: research v3
+# Task-Dependent Optimal Encoding Dimension in Single-Photon Photonic Processors
 
-This package accompanies **Task-Dependent Optimal Encoding Dimension in Single-Photon
-Photonic Processors**, a theoretical research project by Ryan R. C. Wee and Josef Bruzzese, dated 1 November 2026.
+Ryan R. C. Wee and Josef Bruzzese · Version 4 · December 2026
 
-The manuscript estimates the resources required by a specified photon-sampling protocol to approximate one fixed quantum-walk probability. It does not claim quantum computational advantage or compare every possible algorithm. All reference hardware coefficients are explicit illustrative assumptions, not measurements from a commercial or experimental device.
+This package accompanies the manuscript **Task-Dependent Optimal Encoding Dimension in Single-Photon Photonic Processors**. 
+
+Version 4 reproduces everything beforehand and now includes the single-photon quantum-walk benchmark. The photon starts in mode 0. We estimate the probability of a detection in mode 0 or 1 on the half-line at dimensionless walk time 2. The target is 0.1336797369, the absolute tolerance is 0.02 and the required confidence is 99%. The reference hardware coefficients in Table 1 are illustrative.
 
 ## What is included
 

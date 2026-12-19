@@ -29,6 +29,20 @@ def truncation_bound(d: int | np.ndarray, u: float) -> np.ndarray:
     return np.exp(np.minimum(0.0, log_b))
 
 
+def event_bound(d: int | np.ndarray, u: float, k: int) -> np.ndarray:
+    """Bound for the first k modes. Invalid dimensions have infinite cost."""
+    dims = np.asarray(d, dtype=int)
+    if k < 1:
+        raise ValueError("The event must contain at least one mode")
+    # An excursion reaches site d before returning to site k-1.
+    order = 2 * np.maximum(dims, k) - k + 1
+    uniform = truncation_bound(dims, u)
+    if u == 0:
+        return np.where(dims >= k, 0.0, np.inf)
+    log_local = np.log(2.0) + order * np.log(abs(u)) - gammaln(order + 1)
+    return np.where(dims >= k, np.minimum(uniform, np.exp(np.minimum(0, log_local))), np.inf)
+
+
 def infinite_amplitudes(u: float, sites: int) -> np.ndarray:
     """Exact method-of-images solution, including its complex phase."""
     n = np.arange(sites)
@@ -102,7 +116,15 @@ def relaxed_cost(architecture: str, d: int | np.ndarray, p: dict[str, Any],
     d = np.asarray(d, dtype=int)
     r = resources(architecture, d, p)
     task = p["task"]
-    b = np.zeros_like(d, dtype=float) if use_zero_bias else truncation_bound(d, task["walk_time"])
+    rule = task.get("certificate", "uniform")
+    if use_zero_bias:
+        b = np.zeros_like(d, dtype=float)
+    elif rule == "uniform":
+        b = truncation_bound(d, task["walk_time"])
+    elif rule == "event":
+        b = event_bound(d, task["walk_time"], task["measured_sites"])
+    else:
+        raise ValueError(f"Unknown certificate {rule}")
     available = task["epsilon"] - task["static_bias"] - b
     feasible = (available > 0) & (d >= max(2, task["measured_sites"]))
     safe_available = np.where(feasible, available, 1.0)

@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "check_groups": 12,
+  "check_groups": 14,
   "checks": [
     {
       "name": "dense_exponential_vs_tridiagonal_eigensolver",
@@ -18,14 +18,21 @@
       "name": "half_line_Bessel_solution_vs_large_matrix",
       "passed": true,
       "cases": 6,
-      "maximum_absolute_error": 3.3306690738754696e-16
+      "maximum_absolute_error": 4.440892098500626e-16
     },
     {
       "name": "uniform_walk_truncation_bound",
       "passed": true,
       "cases": 1209,
-      "maximum_excess_over_bound": 4.155244815870732e-15,
+      "maximum_excess_over_bound": 4.196286241433498e-15,
       "numerical_tolerance": 2e-11
+    },
+    {
+      "name": "first_k_amplitude_and_event_bounds",
+      "passed": true,
+      "cases": 4681,
+      "maximum_excess_over_bound": 2.886579864025407e-15,
+      "numerical_tolerance": 2e-12
     },
     {
       "name": "Duhamel_integral_vs_factorial_envelope",
@@ -55,6 +62,12 @@
       "cases": 16
     },
     {
+      "name": "task_maps_vs_adaptive_dimension_search",
+      "passed": true,
+      "cases": 13122,
+      "time_preference_changes": 534
+    },
+    {
       "name": "finite_job_negative_binomial_expectation_and_Monte_Carlo",
       "passed": true,
       "cases": 4,
@@ -78,8 +91,9 @@
       "bias": 0.02631578947368418
     }
   ],
-  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
-  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "random_seed": 20261101,
-  "Mathematica_executed": true
+  "wolfram_invoked_by_this_script": false,
+  "interpretation": "Numerical verification of a theoretical model, not experimental data or proof of novelty."
 }
